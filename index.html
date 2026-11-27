@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en-GB">
 <head>
@@ -21,12 +20,7 @@
 
   * { box-sizing: border-box; margin: 0; padding: 0; }
 
-  body {
-    font-family: var(--font);
-    background: var(--offwhite);
-    color: var(--navy);
-    min-height: 100vh;
-  }
+  body { font-family: var(--font); background: var(--offwhite); color: var(--navy); min-height: 100vh; }
 
   header {
     background: var(--navy);
@@ -34,19 +28,12 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
   }
 
-  header .brand {
-    color: var(--white);
-    font-size: 1.15rem;
-    font-weight: 300;
-    letter-spacing: 0.04em;
-  }
-
-  header .brand span {
-    color: var(--gold);
-    font-weight: 600;
-  }
+  header .brand { color: var(--white); font-size: 1.15rem; font-weight: 300; letter-spacing: 0.04em; }
+  header .brand span { color: var(--gold); font-weight: 600; }
 
   header nav a {
     color: var(--mid);
@@ -56,74 +43,27 @@
     cursor: pointer;
     transition: color 0.2s;
   }
-
   header nav a:hover, header nav a.active { color: var(--gold); }
+  header nav a.hidden { display: none; }
 
-  .container {
-    max-width: 780px;
-    margin: 0 auto;
-    padding: 36px 20px 60px;
-  }
+  .container { max-width: 780px; margin: 0 auto; padding: 36px 20px 60px; }
 
   .page { display: none; }
   .page.active { display: block; }
 
-  h2 {
-    font-size: 1.4rem;
-    font-weight: 300;
-    color: var(--navy);
-    margin-bottom: 6px;
-    letter-spacing: 0.02em;
-  }
+  h2 { font-size: 1.4rem; font-weight: 300; color: var(--navy); margin-bottom: 6px; letter-spacing: 0.02em; }
+  .subtitle { font-size: 0.85rem; color: var(--mid); margin-bottom: 28px; }
 
-  .subtitle {
-    font-size: 0.85rem;
-    color: var(--mid);
-    margin-bottom: 28px;
-  }
+  .card { background: var(--white); border: 1px solid var(--border); border-radius: 6px; padding: 28px; margin-bottom: 20px; }
+  .card-title { font-size: 0.7rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--gold); margin-bottom: 18px; }
 
-  .card {
-    background: var(--white);
-    border: 1px solid var(--border);
-    border-radius: 6px;
-    padding: 28px;
-    margin-bottom: 20px;
-  }
-
-  .card-title {
-    font-size: 0.7rem;
-    font-weight: 600;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    color: var(--gold);
-    margin-bottom: 18px;
-  }
-
-  .row {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 16px;
-    margin-bottom: 16px;
-  }
-
+  .row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 16px; }
   .row.triple { grid-template-columns: 1fr 1fr 1fr; }
   .row.full { grid-template-columns: 1fr; }
 
-  label {
-    display: block;
-    font-size: 0.75rem;
-    font-weight: 600;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-    color: var(--mid);
-    margin-bottom: 6px;
-  }
+  label { display: block; font-size: 0.75rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--mid); margin-bottom: 6px; }
 
-  input[type="text"],
-  input[type="date"],
-  input[type="time"],
-  input[type="email"],
-  select {
+  input[type="text"], input[type="date"], input[type="time"], input[type="email"], input[type="password"], select {
     width: 100%;
     border: 1px solid var(--border);
     border-radius: 4px;
@@ -135,302 +75,143 @@
     transition: border-color 0.2s;
     -webkit-appearance: none;
   }
-
-  input:focus, select:focus {
-    outline: none;
-    border-color: var(--gold);
-  }
+  input:focus, select:focus { outline: none; border-color: var(--gold); }
+  input[readonly] { background: var(--offwhite); color: var(--navy); font-weight: 600; }
 
   /* Days table */
-  .days-table {
-    width: 100%;
-    border-collapse: collapse;
-    font-size: 0.9rem;
-  }
+  .days-table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+  .days-table th { text-align: left; font-size: 0.65rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--mid); padding: 0 4px 8px 0; border-bottom: 1px solid var(--border); }
+  .days-table td { padding: 6px 4px 6px 0; border-bottom: 1px solid var(--border); vertical-align: middle; }
+  .days-table td:first-child { font-weight: 600; width: 80px; color: var(--navy); font-size: 0.82rem; }
+  .days-table input[type="time"] { padding: 5px 6px; font-size: 0.82rem; width: 100%; min-width: 0; }
 
-  .days-table th {
-    text-align: left;
-    font-size: 0.65rem;
-    font-weight: 600;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-    color: var(--mid);
-    padding: 0 4px 8px 0;
-    border-bottom: 1px solid var(--border);
-  }
-
-  .days-table td {
-    padding: 6px 4px 6px 0;
-    border-bottom: 1px solid var(--border);
-    vertical-align: middle;
-  }
-
-  .days-table td:first-child {
-    font-weight: 600;
-    width: 80px;
-    color: var(--navy);
-    font-size: 0.82rem;
-  }
-
-  .days-table input[type="time"] {
-    padding: 5px 6px;
-    font-size: 0.82rem;
-    width: 100%;
-    min-width: 0;
-  }
-
-  .hours-cell {
-    font-weight: 600;
-    color: var(--gold);
-    min-width: 52px;
-    font-size: 0.9rem;
-  }
-
-  .day-off-check {
-    display: flex;
-    align-items: center;
-    gap: 6px;
-    font-size: 0.8rem;
-    color: var(--mid);
-  }
-
+  .hours-cell { font-weight: 600; color: var(--gold); min-width: 52px; font-size: 0.9rem; }
+  .day-off-check { display: flex; align-items: center; gap: 6px; font-size: 0.8rem; color: var(--mid); }
   .day-off-check input { width: auto; }
 
   .copy-btn {
-    background: none;
-    border: 1px solid var(--border);
-    border-radius: 3px;
-    color: var(--mid);
-    font-family: var(--font);
-    font-size: 0.68rem;
-    padding: 2px 6px;
-    cursor: pointer;
-    transition: border-color 0.2s, color 0.2s;
-    white-space: nowrap;
+    background: none; border: 1px solid var(--border); border-radius: 3px; color: var(--mid);
+    font-family: var(--font); font-size: 0.68rem; padding: 2px 6px; cursor: pointer;
+    transition: border-color 0.2s, color 0.2s; white-space: nowrap;
   }
   .copy-btn:hover { border-color: var(--gold); color: var(--gold); }
 
-  .total-row {
-    background: var(--offwhite);
-    border-radius: 4px;
-  }
-
-  .total-row td {
-    padding: 12px 8px 12px 0;
-    border-bottom: none;
-    font-weight: 600;
-  }
-
-  .total-hours {
-    font-size: 1.1rem;
-    color: var(--navy);
-  }
+  .total-row { background: var(--offwhite); border-radius: 4px; }
+  .total-row td { padding: 12px 8px 12px 0; border-bottom: none; font-weight: 600; }
+  .total-hours { font-size: 1.1rem; color: var(--navy); }
 
   /* Signature */
-  .sig-block {
-    background: var(--offwhite);
-    border: 1px solid var(--border);
-    border-radius: 4px;
-    padding: 20px;
-    margin-top: 4px;
-  }
-
-  .sig-block p {
-    font-size: 0.82rem;
-    color: var(--mid);
-    margin-bottom: 12px;
-    line-height: 1.5;
-  }
+  .sig-block { background: var(--offwhite); border: 1px solid var(--border); border-radius: 4px; padding: 20px; margin-top: 4px; }
+  .sig-block p { font-size: 0.82rem; color: var(--mid); margin-bottom: 12px; line-height: 1.5; }
 
   /* Buttons */
   .btn {
-    display: inline-block;
-    padding: 12px 28px;
-    border-radius: 4px;
-    font-family: var(--font);
-    font-size: 0.9rem;
-    font-weight: 600;
-    letter-spacing: 0.04em;
-    cursor: pointer;
-    border: none;
+    display: inline-block; padding: 12px 28px; border-radius: 4px; font-family: var(--font);
+    font-size: 0.9rem; font-weight: 600; letter-spacing: 0.04em; cursor: pointer; border: none;
     transition: background 0.2s, color 0.2s;
   }
+  .btn:disabled { opacity: 0.45; cursor: default; }
+  .btn-primary { background: var(--gold); color: var(--white); }
+  .btn-primary:hover:not(:disabled) { background: var(--gold-light); }
+  .btn-outline { background: transparent; color: var(--navy); border: 1px solid var(--border); }
+  .btn-outline:hover:not(:disabled) { border-color: var(--navy); }
+  .btn-danger { background: transparent; color: var(--danger); border: 1px solid var(--danger); font-size: 0.8rem; padding: 8px 16px; }
+  .btn-small { padding: 8px 16px; font-size: 0.8rem; }
 
-  .btn-primary {
-    background: var(--gold);
-    color: var(--white);
-  }
-  .btn-primary:hover { background: var(--gold-light); }
+  .actions { display: flex; gap: 12px; justify-content: flex-end; margin-top: 24px; }
 
-  .btn-outline {
-    background: transparent;
-    color: var(--navy);
-    border: 1px solid var(--border);
-  }
-  .btn-outline:hover { border-color: var(--navy); }
-
-  .btn-danger {
-    background: transparent;
-    color: var(--danger);
-    border: 1px solid var(--danger);
-    font-size: 0.8rem;
-    padding: 8px 16px;
-  }
-
-  .actions {
-    display: flex;
-    gap: 12px;
-    justify-content: flex-end;
-    margin-top: 24px;
-  }
+  .link-btn { background: none; border: none; color: var(--gold); font-family: var(--font); font-size: 0.82rem; cursor: pointer; text-decoration: underline; padding: 0; }
 
   /* Toast */
   .toast {
-    position: fixed;
-    bottom: 28px;
-    left: 50%;
-    transform: translateX(-50%) translateY(80px);
-    background: var(--navy);
-    color: var(--white);
-    padding: 12px 28px;
-    border-radius: 4px;
-    font-size: 0.88rem;
-    opacity: 0;
-    transition: all 0.3s;
-    z-index: 100;
+    position: fixed; bottom: 28px; left: 50%; transform: translateX(-50%) translateY(80px);
+    background: var(--navy); color: var(--white); padding: 12px 28px; border-radius: 4px;
+    font-size: 0.88rem; opacity: 0; transition: all 0.3s; z-index: 100; max-width: 90vw; text-align: center;
   }
-  .toast.show {
-    transform: translateX(-50%) translateY(0);
-    opacity: 1;
-  }
+  .toast.show { transform: translateX(-50%) translateY(0); opacity: 1; }
   .toast.success { border-left: 3px solid var(--gold); }
   .toast.error { border-left: 3px solid var(--danger); }
 
-  /* Admin page */
-  .filter-row {
-    display: flex;
-    gap: 12px;
-    align-items: flex-end;
-    margin-bottom: 24px;
-    flex-wrap: wrap;
+  /* Login */
+  .login-wrap { max-width: 380px; margin: 30px auto 0; }
+  .pin-input { text-align: center; font-size: 1.6rem !important; letter-spacing: 0.5em; padding: 14px !important; }
+  .login-wrap .btn { width: 100%; margin-top: 16px; }
+
+  /* Signed-in bar + template note */
+  .user-bar {
+    display: flex; justify-content: space-between; align-items: center; gap: 12px;
+    background: var(--white); border: 1px solid var(--border); border-radius: 6px;
+    padding: 12px 18px; margin-bottom: 16px; font-size: 0.88rem; color: var(--mid);
+  }
+  .user-bar strong { color: var(--navy); }
+  .template-note {
+    background: #fffbf2; border: 1px solid #ecd9a8; border-radius: 4px; padding: 10px 14px;
+    font-size: 0.82rem; color: #7a6010; margin-bottom: 20px; display: none; line-height: 1.5;
   }
 
-  .filter-row > div { flex: 1; min-width: 160px; }
+  /* History */
+  .hist-card {
+    background: var(--white); border: 1px solid var(--border); border-radius: 6px;
+    padding: 16px 20px; margin-bottom: 10px; cursor: pointer; transition: border-color 0.2s;
+  }
+  .hist-card:hover { border-color: var(--gold); }
+  .hist-top { display: flex; align-items: center; gap: 16px; }
+  .hist-detail { margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--border); cursor: default; display: none; }
+  .hist-detail table { width: 100%; border-collapse: collapse; font-size: 0.85rem; margin-bottom: 14px; }
+  .hist-detail th { text-align: left; font-size: 0.65rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--mid); padding: 0 6px 6px 0; border-bottom: 1px solid var(--border); }
+  .hist-detail td { padding: 6px 6px 6px 0; border-bottom: 1px solid var(--border); }
+  .hist-detail .muted { color: var(--mid); font-size: 0.75rem; }
+  .hist-detail .detail-actions { display: flex; justify-content: flex-end; }
+  .pager { display: flex; justify-content: space-between; align-items: center; margin-top: 16px; font-size: 0.82rem; color: var(--mid); gap: 10px; }
+  .pager .btns { display: flex; gap: 8px; }
 
+  /* Admin page */
+  .filter-row { display: flex; gap: 12px; align-items: flex-end; margin-bottom: 24px; flex-wrap: wrap; }
+  .filter-row > div { flex: 1; min-width: 160px; }
   .records-list { margin-top: 8px; }
 
   .record-card {
-    background: var(--white);
-    border: 1px solid var(--border);
-    border-radius: 6px;
-    padding: 20px 24px;
-    margin-bottom: 12px;
-    display: flex;
-    align-items: center;
-    gap: 20px;
+    background: var(--white); border: 1px solid var(--border); border-radius: 6px;
+    padding: 20px 24px; margin-bottom: 12px; display: flex; align-items: center; gap: 20px;
   }
-
   .record-info { flex: 1; }
   .record-info strong { display: block; font-size: 1rem; color: var(--navy); }
   .record-info span { font-size: 0.8rem; color: var(--mid); }
-
-  .record-hours {
-    font-size: 1.5rem;
-    font-weight: 300;
-    color: var(--gold);
-    min-width: 70px;
-    text-align: right;
-  }
-
+  .record-hours { font-size: 1.5rem; font-weight: 300; color: var(--gold); min-width: 70px; text-align: right; }
   .record-hours small { display: block; font-size: 0.7rem; color: var(--mid); text-align: right; }
 
-  .empty-state {
-    text-align: center;
-    padding: 48px 20px;
-    color: var(--mid);
-    font-size: 0.9rem;
-  }
+  .empty-state { text-align: center; padding: 48px 20px; color: var(--mid); font-size: 0.9rem; }
 
   .spinner {
-    display: inline-block;
-    width: 18px;
-    height: 18px;
-    border: 2px solid var(--border);
-    border-top-color: var(--gold);
-    border-radius: 50%;
-    animation: spin 0.7s linear infinite;
-    vertical-align: middle;
-    margin-right: 8px;
+    display: inline-block; width: 18px; height: 18px; border: 2px solid var(--border);
+    border-top-color: var(--gold); border-radius: 50%; animation: spin 0.7s linear infinite;
+    vertical-align: middle; margin-right: 8px;
   }
-
   @keyframes spin { to { transform: rotate(360deg); } }
 
-  /* Admin config note */
   .config-note {
-    background: #fff8e6;
-    border: 1px solid #f0d080;
-    border-radius: 4px;
-    padding: 14px 18px;
-    font-size: 0.82rem;
-    color: #7a6010;
-    margin-bottom: 24px;
-    line-height: 1.6;
+    background: #fff8e6; border: 1px solid #f0d080; border-radius: 4px; padding: 14px 18px;
+    font-size: 0.82rem; color: #7a6010; margin-bottom: 24px; line-height: 1.6;
   }
-
-  .config-note code {
-    background: #f0e8c8;
-    padding: 1px 5px;
-    border-radius: 3px;
-    font-size: 0.8rem;
-  }
+  .config-note code { background: #f0e8c8; padding: 1px 5px; border-radius: 3px; font-size: 0.8rem; }
 
   /* Mode toggle */
-  .mode-toggle {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 10px;
-  }
-
+  .mode-toggle { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
   .mode-btn {
-    background: var(--white);
-    border: 2px solid var(--border);
-    border-radius: 6px;
-    padding: 12px 16px;
-    font-family: var(--font);
-    font-size: 0.9rem;
-    font-weight: 600;
-    color: var(--mid);
-    cursor: pointer;
-    text-align: left;
-    transition: all 0.2s;
-    display: flex;
-    flex-direction: column;
-    gap: 3px;
+    background: var(--white); border: 2px solid var(--border); border-radius: 6px; padding: 12px 16px;
+    font-family: var(--font); font-size: 0.9rem; font-weight: 600; color: var(--mid); cursor: pointer;
+    text-align: left; transition: all 0.2s; display: flex; flex-direction: column; gap: 3px;
   }
-
-  .mode-btn.active {
-    border-color: var(--gold);
-    color: var(--navy);
-    background: #fffbf2;
-  }
-
-  .mode-btn:hover:not(.active) {
-    border-color: var(--navy);
-    color: var(--navy);
-  }
-
-  .mode-desc {
-    font-size: 0.72rem;
-    font-weight: 400;
-    color: var(--mid);
-  }
-
+  .mode-btn.active { border-color: var(--gold); color: var(--navy); background: #fffbf2; }
+  .mode-btn:hover:not(.active) { border-color: var(--navy); color: var(--navy); }
+  .mode-desc { font-size: 0.72rem; font-weight: 400; color: var(--mid); }
   .mode-btn.active .mode-desc { color: var(--gold); }
 
   @media (max-width: 560px) {
     .row { grid-template-columns: 1fr; }
     .row.triple { grid-template-columns: 1fr 1fr; }
     header { padding: 14px 16px; }
+    header nav a { margin-left: 14px; }
     .container { padding: 24px 10px 48px; }
     .card { padding: 16px 12px; }
     .days-table { font-size: 0.8rem; }
@@ -438,31 +219,61 @@
     .days-table input[type="time"] { font-size: 0.78rem; padding: 4px 4px; }
     .day-off-check { font-size: 0.7rem; }
     .hours-cell { font-size: 0.82rem; min-width: 36px; }
+    .record-card { flex-wrap: wrap; padding: 16px; }
+    .hist-card { padding: 14px; }
   }
 </style>
 </head>
 <body>
 
-<!-- CONFIG: update this URL after deploying GAS -->
+<!-- CONFIG: Apps Script deployment URL (admin PIN now lives in Code.gs) -->
 <script>
   const GAS_URL = 'https://script.google.com/macros/s/AKfycbze2FGvqJ4YQUM2pDPrqiOCF19mkRtIDIyopMn6urz_BY80jbagrB0V_Jz9EVD3hz9sdA/exec';
-  const ADMIN_PIN = '2626'; // change this
 </script>
 
 <header>
   <div class="brand">Palm Crest <span>Scheduling Solutions</span></div>
   <nav>
-    <a onclick="showPage('employee')" id="nav-employee" class="active">Timesheet</a>
-    <a onclick="adminAccess()" id="nav-admin">Admin</a>
+    <a onclick="showPage('employee')" id="nav-employee" class="hidden">Timesheet</a>
+    <a onclick="showPage('history')"  id="nav-history"  class="hidden">History</a>
+    <a onclick="adminAccess()"        id="nav-admin">Admin</a>
+    <a onclick="signOut()"            id="nav-signout"  class="hidden">Sign out</a>
   </nav>
 </header>
 
-<!-- EMPLOYEE PAGE -->
 <div class="container">
-<div id="page-employee" class="page active">
+
+<!-- LOGIN PAGE -->
+<div id="page-login" class="page active">
+  <div class="login-wrap">
+    <h2>Contractor Timesheet</h2>
+    <p class="subtitle">Enter your PIN to start.</p>
+    <div class="card">
+      <div class="card-title">Sign in</div>
+      <label for="pin-input">PIN</label>
+      <input type="password" id="pin-input" class="pin-input" inputmode="numeric" autocomplete="off" maxlength="8"
+             onkeydown="if(event.key==='Enter') doLogin()">
+      <button class="btn btn-primary" id="login-btn" onclick="doLogin()">Sign in</button>
+    </div>
+    <p class="subtitle" style="text-align:center">Forgotten your PIN? Contact the Palm Crest office.</p>
+  </div>
+</div>
+
+<!-- EMPLOYEE PAGE -->
+<div id="page-employee" class="page">
 
   <h2>Contractor Timesheet</h2>
   <p class="subtitle">Complete each day, get client sign-off, then submit.</p>
+
+  <div class="user-bar">
+    <span>Signed in as <strong id="user-name"></strong></span>
+    <button class="link-btn" onclick="signOut()">Not you? Sign out</button>
+  </div>
+
+  <div class="template-note" id="template-note">
+    <span id="template-text"></span>
+    <button class="link-btn" onclick="resetForm()">Start blank instead</button>
+  </div>
 
   <!-- Details -->
   <div class="card">
@@ -470,14 +281,13 @@
     <div class="row">
       <div>
         <label>Employee Name</label>
-        <input type="text" id="emp-name" placeholder="Your full name">
+        <input type="text" id="emp-name" readonly>
       </div>
       <div>
         <label>Client / Site</label>
         <input type="text" id="client-name" placeholder="Client name">
       </div>
     </div>
-    <!-- Mode toggle -->
     <div class="row full" style="margin-bottom:8px">
       <div>
         <label>Timesheet Type</label>
@@ -494,7 +304,6 @@
       </div>
     </div>
 
-    <!-- Weekly date picker -->
     <div class="row" id="date-weekly">
       <div>
         <label>Starting Date</label>
@@ -506,7 +315,6 @@
       </div>
     </div>
 
-    <!-- Date range pickers -->
     <div class="row" id="date-range" style="display:none">
       <div>
         <label>Start Date</label>
@@ -531,18 +339,12 @@
     <div class="card-title">Hours Worked</div>
     <table class="days-table">
       <thead>
-        <tr>
-          <th>Day</th>
-          <th>Start</th>
-          <th>Finish</th>
-          <th>Hours</th>
-          <th></th>
-        </tr>
+        <tr><th>Day</th><th>Start</th><th>Finish</th><th>Hours</th><th></th></tr>
       </thead>
       <tbody id="days-body"></tbody>
       <tfoot>
         <tr class="total-row">
-          <td colspan="4" style="padding-left:4px; color:var(--mid); font-size:0.8rem; letter-spacing:0.06em; text-transform:uppercase;">Total</td>
+          <td colspan="3" style="padding-left:4px; color:var(--mid); font-size:0.8rem; letter-spacing:0.06em; text-transform:uppercase;">Total</td>
           <td class="total-hours" id="total-hours">0.0</td>
           <td></td>
         </tr>
@@ -577,9 +379,23 @@
 
   <div class="actions">
     <button class="btn btn-outline" onclick="resetForm()">Clear</button>
-    <button class="btn btn-primary" onclick="submitTimesheet()">Submit Timesheet</button>
+    <button class="btn btn-primary" id="submit-btn" onclick="submitTimesheet()">Submit Timesheet</button>
   </div>
 
+</div>
+
+<!-- HISTORY PAGE -->
+<div id="page-history" class="page">
+  <h2>My Timesheets</h2>
+  <p class="subtitle">Your submitted timesheets, newest first. Tap one to see the details or reuse it as a template.</p>
+  <div id="history-list"><div class="empty-state">Loading…</div></div>
+  <div class="pager" id="history-pager" style="display:none">
+    <span id="pager-text"></span>
+    <div class="btns">
+      <button class="btn btn-outline btn-small" id="pager-prev" onclick="loadHistory(histPage - 1)">‹ Newer</button>
+      <button class="btn btn-outline btn-small" id="pager-next" onclick="loadHistory(histPage + 1)">Older ›</button>
+    </div>
+  </div>
 </div>
 
 <!-- ADMIN PAGE -->
@@ -589,7 +405,8 @@
   <p class="subtitle">View submitted timesheets and generate PDF invoices.</p>
 
   <div class="config-note">
-    <strong>Setup note:</strong> PDF generation emails are sent from the GAS backend. Configure the recipient email in <code>Code.gs</code> under <code>ADMIN_EMAIL</code>. To export a PDF, click <strong>Send PDF</strong> on any record below.
+    <strong>Notes:</strong> Records shown are all timesheets whose period overlaps the selected 7 days.
+    PDFs are emailed to <code>ADMIN_EMAIL</code> set in <code>Code.gs</code>. Employee PINs are managed in the <code>Users</code> tab of the Google Sheet.
   </div>
 
   <div class="filter-row">
@@ -614,153 +431,168 @@
 <div class="toast" id="toast"></div>
 
 <script>
-// ─── Week helpers ─────────────────────────────────────────────────────────────
+// ─── State ────────────────────────────────────────────────────────────────────
+
+let session = null;          // { pin, empId, name, last }
+let adminPin = null;
+let keepFormOnLogin = false; // true when re-entering PIN mid-timesheet
+let histPage = 1;
+let histRecords = [];
+let allRecords = [];
+
+const el = id => document.getElementById(id);
+
+function getDeviceId() {
+  try {
+    let id = localStorage.getItem('pc_device_id');
+    if (!id) {
+      id = 'd' + Math.random().toString(36).slice(2) + Date.now().toString(36);
+      localStorage.setItem('pc_device_id', id);
+    }
+    return id;
+  } catch (e) { return 'nostorage'; }
+}
+
+function esc(s) {
+  return String(s === null || s === undefined ? '' : s)
+    .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+}
+
+// ─── Date helpers ─────────────────────────────────────────────────────────────
 
 function getMonday(d) {
   const dt = new Date(d);
   const day = dt.getDay();
-  const diff = (day === 0 ? -6 : 1 - day);
-  dt.setDate(dt.getDate() + diff);
+  dt.setDate(dt.getDate() + (day === 0 ? -6 : 1 - day));
   return dt;
 }
 
 function toDateStr(d) {
-  // Use local date parts to avoid UTC offset shifting the date (e.g. Perth UTC+8)
-  const y = d.getFullYear();
-  const m = String(d.getMonth() + 1).padStart(2, '0');
-  const day = String(d.getDate()).padStart(2, '0');
-  return y + '-' + m + '-' + day;
+  // Local date parts to avoid UTC shifting the date (Perth UTC+8)
+  return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
 }
+
+function parseYmd(s) { return new Date(s + 'T00:00:00'); }
+function addDays(d, n) { return new Date(d.getFullYear(), d.getMonth(), d.getDate() + n); }
+function startOfToday() { const t = new Date(); return new Date(t.getFullYear(), t.getMonth(), t.getDate()); }
 
 function formatDate(str) {
   if (!str) return '';
-  // Handle yyyy-MM-dd, Date objects, or other formats
-  let d;
-  if (typeof str === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(str)) {
-    d = new Date(str + 'T00:00:00');
-  } else {
-    d = new Date(str);
-  }
+  const d = (typeof str === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(str)) ? parseYmd(str) : new Date(str);
   if (isNaN(d.getTime())) return str;
   return d.toLocaleDateString('en-AU', { day: '2-digit', month: 'short', year: 'numeric' });
 }
 
+function periodText(r) {
+  return r.periodLabel === 'range'
+    ? `${formatDate(r.weekStart)} – ${formatDate(r.periodEnd)}`
+    : `w/c ${formatDate(r.weekStart)}`;
+}
+
+// ─── Mode & day rows ──────────────────────────────────────────────────────────
+
 const DAY_NAMES = ['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'];
 let currentMode = 'weekly';
-let currentDayCount = 7;
+let currentDayCount = 0;
 
 function setMode(mode) {
   currentMode = mode;
-  document.getElementById('mode-weekly').classList.toggle('active', mode === 'weekly');
-  document.getElementById('mode-range').classList.toggle('active', mode === 'range');
-  document.getElementById('date-weekly').style.display  = mode === 'weekly' ? '' : 'none';
-  document.getElementById('date-range').style.display   = mode === 'range'  ? '' : 'none';
-  document.getElementById('date-range-po').style.display = mode === 'range' ? '' : 'none';
+  el('mode-weekly').classList.toggle('active', mode === 'weekly');
+  el('mode-range').classList.toggle('active', mode === 'range');
+  el('date-weekly').style.display   = mode === 'weekly' ? '' : 'none';
+  el('date-range').style.display    = mode === 'range'  ? '' : 'none';
+  el('date-range-po').style.display = mode === 'range'  ? '' : 'none';
   renderDays();
 }
 
 function getPORef() {
-  return currentMode === 'weekly'
-    ? document.getElementById('po-ref').value.trim()
-    : document.getElementById('po-ref-range').value.trim();
+  return currentMode === 'weekly' ? el('po-ref').value.trim() : el('po-ref-range').value.trim();
 }
 
 function renderDays() {
-  let dates = [];
-
+  const dates = [];
   if (currentMode === 'weekly') {
-    const val = document.getElementById('week-start').value;
+    const val = el('week-start').value;
     if (!val) return;
-    const base = new Date(val + 'T00:00:00');
-    for (let i = 0; i < 7; i++) {
-      const d = new Date(base);
-      d.setDate(base.getDate() + i);
-      dates.push(d);
-    }
+    const base = parseYmd(val);
+    for (let i = 0; i < 7; i++) dates.push(addDays(base, i));
   } else {
-    const s = document.getElementById('range-start').value;
-    const e = document.getElementById('range-end').value;
+    const s = el('range-start').value, e = el('range-end').value;
     if (!s || !e) return;
-    const start = new Date(s + 'T00:00:00');
-    const end   = new Date(e + 'T00:00:00');
+    const start = parseYmd(s), end = parseYmd(e);
     if (end < start) { showToast('End date must be after start date.', 'error'); return; }
     const diffDays = Math.round((end - start) / 86400000) + 1;
     if (diffDays > 21) { showToast('Date range cannot exceed 21 days.', 'error'); return; }
-    for (let i = 0; i < diffDays; i++) {
-      const d = new Date(start);
-      d.setDate(start.getDate() + i);
-      dates.push(d);
-    }
+    for (let i = 0; i < diffDays; i++) dates.push(addDays(start, i));
   }
 
   currentDayCount = dates.length;
-  const tbody = document.getElementById('days-body');
+  const tbody = el('days-body');
   tbody.innerHTML = '';
 
   dates.forEach((date, i) => {
     const dayName   = DAY_NAMES[date.getDay() === 0 ? 6 : date.getDay() - 1];
     const dateStr   = toDateStr(date);
     const isWeekend = date.getDay() === 0 || date.getDay() === 6;
-    const defaultStart = isWeekend ? '' : '06:00';
-    const defaultEnd   = isWeekend ? '' : '18:00';
-    const showCopy     = i >= 1;
+    const defStart  = isWeekend ? '' : '06:00';
+    const defEnd    = isWeekend ? '' : '18:00';
 
     const tr = document.createElement('tr');
     tr.id = `row-${i}`;
-    tr.dataset.dayName  = dayName;
-    tr.dataset.dateStr  = formatDate(dateStr);
+    tr.dataset.dayName = dayName;
+    tr.dataset.dateStr = formatDate(dateStr);
     tr.innerHTML = `
       <td>
         <div style="font-weight:600">${dayName}</div>
         <div style="font-size:0.75rem;color:var(--mid)">${formatDate(dateStr)}</div>
       </td>
-      <td><input type="time" id="start-${i}" value="${defaultStart}" ${isWeekend ? 'disabled' : ''} oninput="calcHours(${i})" step="600"></td>
-      <td><input type="time" id="end-${i}" value="${defaultEnd}" ${isWeekend ? 'disabled' : ''} oninput="calcHours(${i})" step="600"></td>
-      <td class="hours-cell" id="hrs-${i}">${isWeekend ? '—' : '12.0'}</td>
+      <td><input type="time" id="start-${i}" value="${defStart}" oninput="calcHours(${i})" step="600"></td>
+      <td><input type="time" id="end-${i}" value="${defEnd}" oninput="calcHours(${i})" step="600"></td>
+      <td class="hours-cell" id="hrs-${i}">0.0</td>
       <td>
         <div style="display:flex;flex-direction:column;gap:4px;align-items:flex-start">
-          <div class="day-off-check">
-            <input type="checkbox" id="off-${i}" onchange="toggleDayOff(${i})"> Off
-          </div>
-          ${showCopy ? `<button type="button" class="copy-btn" onclick="copyPrevDay(${i})" title="Copy times from previous day">↑ Copy</button>` : ''}
+          <div class="day-off-check"><input type="checkbox" id="off-${i}" onchange="toggleDayOff(${i})"> Off</div>
+          ${i >= 1 ? `<button type="button" class="copy-btn" onclick="copyPrevDay(${i})" title="Copy times from previous day">↑ Copy</button>` : ''}
         </div>
-      </td>
-    `;
+      </td>`;
     tbody.appendChild(tr);
   });
 
-  // Recalculate pre-filled days
   for (let j = 0; j < currentDayCount; j++) calcHours(j);
 }
 
 function copyPrevDay(i) {
-  // Find previous non-off weekday
   let prev = i - 1;
-  while (prev >= 0 && document.getElementById(`off-${prev}`).checked) prev--;
+  while (prev >= 0 && el(`off-${prev}`).checked) prev--;
   if (prev < 0) return;
-  const ps = document.getElementById(`start-${prev}`).value;
-  const pe = document.getElementById(`end-${prev}`).value;
+  const ps = el(`start-${prev}`).value, pe = el(`end-${prev}`).value;
   if (!ps && !pe) { showToast('Previous day has no times to copy.', 'error'); return; }
-  document.getElementById(`start-${i}`).value = ps;
-  document.getElementById(`end-${i}`).value = pe;
+  if (el(`off-${i}`).checked) { el(`off-${i}`).checked = false; setOff(i, false); }
+  el(`start-${i}`).value = ps;
+  el(`end-${i}`).value = pe;
   calcHours(i);
 }
 
-function toggleDayOff(i) {
-  const off = document.getElementById(`off-${i}`).checked;
-  ['start','end'].forEach(f => {
-    const el = document.getElementById(`${f}-${i}`);
-    el.disabled = off;
-    if (off) el.value = '';
+function setOff(i, off) {
+  ['start', 'end'].forEach(f => {
+    const inp = el(`${f}-${i}`);
+    inp.disabled = off;
+    if (off) inp.value = '';
   });
-  document.getElementById(`hrs-${i}`).textContent = off ? '—' : '0.0';
-  updateTotal();
+}
+
+function toggleDayOff(i) {
+  const off = el(`off-${i}`).checked;
+  setOff(i, off);
+  if (off) { el(`hrs-${i}`).textContent = '—'; updateTotal(); }
+  else calcHours(i);
 }
 
 function calcHours(i) {
-  const s = document.getElementById(`start-${i}`).value;
-  const e = document.getElementById(`end-${i}`).value;
-  const cell = document.getElementById(`hrs-${i}`);
+  if (el(`off-${i}`) && el(`off-${i}`).checked) { el(`hrs-${i}`).textContent = '—'; updateTotal(); return; }
+  const s = el(`start-${i}`).value, e = el(`end-${i}`).value;
+  const cell = el(`hrs-${i}`);
   if (s && e) {
     const [sh, sm] = s.split(':').map(Number);
     const [eh, em] = e.split(':').map(Number);
@@ -776,89 +608,175 @@ function calcHours(i) {
 function updateTotal() {
   let total = 0;
   for (let i = 0; i < currentDayCount; i++) {
-    const cell = document.getElementById(`hrs-${i}`);
-    if (cell) {
-      const v = parseFloat(cell.textContent);
-      if (!isNaN(v)) total += v;
-    }
+    const cell = el(`hrs-${i}`);
+    if (cell) { const v = parseFloat(cell.textContent); if (!isNaN(v)) total += v; }
   }
-  document.getElementById('total-hours').textContent = total.toFixed(1);
+  el('total-hours').textContent = total.toFixed(1);
 }
 
-// ─── Init ─────────────────────────────────────────────────────────────────────
+// ─── Template (pre-fill from a previous timesheet) ────────────────────────────
 
-function initWeek() {
-  const today = new Date();
-  const mon   = getMonday(today);
-  document.getElementById('week-start').value  = toDateStr(mon);
-  document.getElementById('range-start').value = toDateStr(mon);
-  document.getElementById('range-end').value   = toDateStr(new Date(mon.getFullYear(), mon.getMonth(), mon.getDate() + 6));
-  document.getElementById('admin-week').value  = toDateStr(mon);
-  document.getElementById('sig-date').value    = toDateStr(today);
-  renderDays();
+function applyTemplate(rec, fromHistory) {
+  if (!rec || !rec.weekStart) return;
+  const mode = rec.periodLabel === 'range' ? 'range' : 'weekly';
+  const lastStart = parseYmd(rec.weekStart);
+  const lastEnd   = parseYmd(rec.periodEnd || rec.weekStart);
+  const len = Math.min(21, Math.max(1, Math.round((lastEnd - lastStart) / 86400000) + 1));
+
+  // Roll forward one period; if that lands in the past, use the most recent same weekday
+  let next = addDays(lastStart, mode === 'weekly' ? 7 : len);
+  const today = startOfToday();
+  const recent = addDays(today, -((today.getDay() - next.getDay() + 7) % 7));
+  if (next < recent) next = recent;
+
+  el('client-name').value = rec.clientName || '';
+  if (mode === 'weekly') {
+    el('week-start').value = toDateStr(next);
+    el('po-ref').value = rec.poRef || '';
+  } else {
+    el('range-start').value = toDateStr(next);
+    el('range-end').value = toDateStr(addDays(next, len - 1));
+    el('po-ref-range').value = rec.poRef || '';
+  }
+  setMode(mode);
+
+  // Fill each day by matching day name (works with any start day)
+  const tdays = Array.isArray(rec.days) ? rec.days : [];
+  for (let i = 0; i < currentDayCount; i++) {
+    const dn = el(`row-${i}`).dataset.dayName;
+    const t = (tdays.length === currentDayCount && tdays[i] && tdays[i].day === dn)
+      ? tdays[i] : tdays.find(d => d.day === dn);
+    if (!t) continue;
+    const off = !!t.dayOff;
+    el(`off-${i}`).checked = off;
+    setOff(i, off);
+    if (!off) { el(`start-${i}`).value = t.start || ''; el(`end-${i}`).value = t.end || ''; }
+    calcHours(i);
+  }
+
+  // Client sign-off is never carried over
+  el('sig-name').value = '';
+  el('sig-title').value = '';
+  el('sig-date').value = toDateStr(new Date());
+
+  el('template-text').textContent = (fromHistory ? 'Pre-filled from your timesheet for ' : 'Pre-filled from your last timesheet (')
+    + periodText(rec) + (fromHistory ? '. ' : '). ') + 'Check the dates and times before submitting. ';
+  el('template-note').style.display = 'block';
+}
+
+// ─── Login / session ──────────────────────────────────────────────────────────
+
+async function doLogin() {
+  const pin = el('pin-input').value.trim();
+  if (!/^\d{3,8}$/.test(pin)) { showToast('Enter your PIN.', 'error'); return; }
+  const btn = el('login-btn');
+  btn.disabled = true;
+  btn.innerHTML = '<span class="spinner"></span>Checking…';
+  try {
+    const data = await gasPost({ action: 'login', pin });
+    if (!data.success) { showToast(data.error || 'Sign-in failed.', 'error'); el('pin-input').value = ''; return; }
+    const resuming = keepFormOnLogin && session && session.empId === data.empId;
+    session = { pin, empId: data.empId, name: data.name, last: data.last || null };
+    keepFormOnLogin = false;
+    el('pin-input').value = '';
+    setSignedIn(true);
+    if (!resuming) {
+      resetForm();
+      if (session.last) applyTemplate(session.last, false);
+    }
+    showPage('employee');
+  } catch (e) {
+    showToast('Could not reach server. Check your connection.', 'error');
+  } finally {
+    btn.disabled = false;
+    btn.textContent = 'Sign in';
+  }
+}
+
+function setSignedIn(on) {
+  ['nav-employee', 'nav-history', 'nav-signout'].forEach(id => el(id).classList.toggle('hidden', !on));
+  el('user-name').textContent = on ? session.name : '';
+  el('emp-name').value = on ? session.name : '';
+}
+
+function signOut() {
+  session = null;
+  adminPin = null;
+  keepFormOnLogin = false;
+  setSignedIn(false);
+  resetForm();
+  showPage('login');
+}
+
+// Called when the server rejects the PIN mid-session (e.g. PIN changed in the sheet)
+function handleEmployeeAuthFail(msg) {
+  keepFormOnLogin = true;
+  showToast((msg || 'Please re-enter your PIN.') + ' Your entries are kept.', 'error');
+  showPage('login');
 }
 
 // ─── Submit ───────────────────────────────────────────────────────────────────
 
 async function submitTimesheet() {
-  const empName    = document.getElementById('emp-name').value.trim();
-  const clientName = document.getElementById('client-name').value.trim();
+  if (!session) { showPage('login'); return; }
+  const clientName = el('client-name').value.trim();
   const poRef      = getPORef();
-  const sigName    = document.getElementById('sig-name').value.trim();
-  const sigTitle   = document.getElementById('sig-title').value.trim();
-  const sigDate    = document.getElementById('sig-date').value;
+  const sigName    = el('sig-name').value.trim();
+  const sigTitle   = el('sig-title').value.trim();
+  const sigDate    = el('sig-date').value;
 
-  // Determine period start/end
   let periodStart, periodEnd, periodLabel;
   if (currentMode === 'weekly') {
-    periodStart = document.getElementById('week-start').value;
-    const endDate = new Date(periodStart + 'T00:00:00');
-    endDate.setDate(endDate.getDate() + 6);
-    periodEnd   = toDateStr(endDate);
+    periodStart = el('week-start').value;
+    periodEnd   = periodStart ? toDateStr(addDays(parseYmd(periodStart), 6)) : '';
     periodLabel = 'weekly';
   } else {
-    periodStart = document.getElementById('range-start').value;
-    periodEnd   = document.getElementById('range-end').value;
+    periodStart = el('range-start').value;
+    periodEnd   = el('range-end').value;
     periodLabel = 'range';
   }
 
-  if (!empName || !clientName || !periodStart || !sigName) {
-    showToast('Please fill in employee name, client, period dates, and client sign-off.', 'error');
+  if (!clientName || !periodStart || !sigName) {
+    showToast('Please fill in client, period dates, and client sign-off.', 'error');
     return;
   }
 
   const days = [];
   for (let i = 0; i < currentDayCount; i++) {
-    const off = document.getElementById(`off-${i}`).checked;
-    const row = document.getElementById(`row-${i}`);
+    const off = el(`off-${i}`).checked;
+    const row = el(`row-${i}`);
     days.push({
-      day:   row.dataset.dayName  || '',
-      date:  row.dataset.dateStr  || '',
-      start: off ? '' : (document.getElementById(`start-${i}`).value || ''),
-      end:   off ? '' : (document.getElementById(`end-${i}`).value   || ''),
-      hours: off ? 0  : (parseFloat(document.getElementById(`hrs-${i}`).textContent) || 0),
+      day:    row.dataset.dayName || '',
+      date:   row.dataset.dateStr || '',
+      start:  off ? '' : (el(`start-${i}`).value || ''),
+      end:    off ? '' : (el(`end-${i}`).value || ''),
+      hours:  off ? 0 : (parseFloat(el(`hrs-${i}`).textContent) || 0),
       dayOff: off
     });
   }
 
-  const totalHours = parseFloat(document.getElementById('total-hours').textContent);
-
+  const totalHours = parseFloat(el('total-hours').textContent) || 0;
   const payload = {
-    action: 'submitTimesheet',
-    empName, clientName, weekStart: periodStart, periodEnd, periodLabel, poRef,
-    sigName, sigTitle, sigDate,
-    totalHours, days
+    action: 'submitTimesheet', pin: session.pin,
+    clientName, weekStart: periodStart, periodEnd, periodLabel, poRef,
+    sigName, sigTitle, sigDate, totalHours, days
   };
 
-  const btn = document.querySelector('.btn-primary');
+  const btn = el('submit-btn');
   btn.disabled = true;
   btn.innerHTML = '<span class="spinner"></span>Submitting…';
 
   try {
     const data = await gasPost(payload);
     if (data.success) {
-      showToast('Timesheet submitted successfully.', 'success');
+      const rec = { weekStart: periodStart, periodEnd, periodLabel, clientName, poRef, days };
+      session.last = rec;
       resetForm();
+      applyTemplate(rec, false);
+      showToast('Timesheet submitted. The form has moved on to the next period.', 'success');
+      window.scrollTo(0, 0);
+    } else if (data.code === 'AUTH') {
+      handleEmployeeAuthFail(data.error);
     } else {
       showToast(data.error || 'Submission failed. Please try again.', 'error');
     }
@@ -870,92 +788,176 @@ async function submitTimesheet() {
   }
 }
 
-// ─── GAS fetch helper (avoids CORS preflight) ────────────────────────────────
+// ─── GAS fetch helper (FormData avoids CORS preflight) ────────────────────────
 
 async function gasPost(payload) {
+  payload.deviceId = getDeviceId();
   const form = new FormData();
   form.append('data', JSON.stringify(payload));
   const res = await fetch(GAS_URL, { method: 'POST', body: form });
   return await res.json();
 }
 
-// ─── Admin ────────────────────────────────────────────────────────────────────
+// ─── History ──────────────────────────────────────────────────────────────────
 
-let allRecords = [];
-
-function adminAccess() {
-  const pin = prompt('Enter admin PIN:');
-  if (pin === ADMIN_PIN) {
-    showPage('admin');
-  } else if (pin !== null) {
-    showToast('Incorrect PIN.', 'error');
+async function loadHistory(page) {
+  if (!session) { showPage('login'); return; }
+  const list = el('history-list');
+  list.innerHTML = '<div class="empty-state"><span class="spinner"></span>Loading…</div>';
+  el('history-pager').style.display = 'none';
+  try {
+    const data = await gasPost({ action: 'getHistory', pin: session.pin, page: page || 1 });
+    if (!data.success) {
+      if (data.code === 'AUTH') { handleEmployeeAuthFail(data.error); return; }
+      list.innerHTML = `<div class="empty-state">${esc(data.error || 'Could not load history.')}</div>`;
+      return;
+    }
+    histPage = data.page;
+    histRecords = data.records || [];
+    renderHistory(data);
+  } catch (e) {
+    list.innerHTML = '<div class="empty-state">Could not reach server.</div>';
   }
 }
 
-async function loadRecords() {
-  const week = document.getElementById('admin-week').value;
-  if (!week) { showToast('Select a week first.', 'error'); return; }
+function renderHistory(d) {
+  const list = el('history-list');
+  if (!histRecords.length) {
+    list.innerHTML = '<div class="empty-state">No timesheets submitted yet.</div>';
+    return;
+  }
+  list.innerHTML = histRecords.map((r, i) => {
+    const dayRows = (r.days || []).map(dd => {
+      const off = dd.dayOff || (!dd.start && !dd.end);
+      return `<tr>
+        <td><strong>${esc(dd.day)}</strong><br><span class="muted">${esc(dd.date)}</span></td>
+        <td>${off ? (dd.dayOff ? 'Off' : '—') : esc(dd.start)}</td>
+        <td>${off ? '—' : esc(dd.end)}</td>
+        <td>${(parseFloat(dd.hours) || 0) > 0 ? parseFloat(dd.hours).toFixed(1) : '—'}</td>
+      </tr>`;
+    }).join('');
+    return `
+    <div class="hist-card" onclick="toggleHist(${i})">
+      <div class="hist-top">
+        <div class="record-info">
+          <strong>${esc(periodText(r))}</strong>
+          <span>${esc(r.clientName)}${r.poRef ? ' · ' + esc(r.poRef) : ''}</span>
+          <span style="display:block; margin-top:4px; font-size:0.75rem;">Signed by: ${esc(r.sigName)}${r.sigTitle ? ', ' + esc(r.sigTitle) : ''}${r.sigDate ? ' · ' + formatDate(r.sigDate) : ''}</span>
+        </div>
+        <div class="record-hours">${(Number(r.totalHours) || 0).toFixed(1)}<small>hrs</small></div>
+      </div>
+      <div class="hist-detail" id="hist-detail-${i}" onclick="event.stopPropagation()">
+        <table>
+          <thead><tr><th>Day</th><th>Start</th><th>Finish</th><th>Hours</th></tr></thead>
+          <tbody>${dayRows || '<tr><td colspan="4" class="muted">No daily breakdown recorded.</td></tr>'}</tbody>
+        </table>
+        <div class="detail-actions">
+          <button class="btn btn-primary btn-small" onclick="useTemplate(${i})">Use as template</button>
+        </div>
+      </div>
+    </div>`;
+  }).join('');
 
-  document.getElementById('records-list').innerHTML = '<div class="empty-state"><span class="spinner"></span>Loading…</div>';
+  const from = (d.page - 1) * d.pageSize + 1;
+  const to = from + histRecords.length - 1;
+  el('pager-text').textContent = `Showing ${from}–${to} of ${d.total}`;
+  el('pager-prev').disabled = d.page <= 1;
+  el('pager-next').disabled = d.page >= d.pages;
+  el('history-pager').style.display = d.pages > 1 || d.total > 0 ? 'flex' : 'none';
+}
 
+function toggleHist(i) {
+  const det = el(`hist-detail-${i}`);
+  const open = det.style.display === 'block';
+  document.querySelectorAll('.hist-detail').forEach(x => x.style.display = 'none');
+  det.style.display = open ? 'none' : 'block';
+}
+
+function useTemplate(i) {
+  const rec = histRecords[i];
+  if (!rec) return;
+  resetForm();
+  showPage('employee');
+  applyTemplate(rec, true);
+  window.scrollTo(0, 0);
+  showToast('Template loaded — check the dates before submitting.', 'success');
+}
+
+// ─── Admin ────────────────────────────────────────────────────────────────────
+
+async function adminAccess() {
+  if (adminPin) { showPage('admin'); return; }
+  const pin = prompt('Enter admin PIN:');
+  if (pin === null) return;
   try {
-    const url = `${GAS_URL}?action=getRecords&weekStart=${week}`;
-    const res = await fetch(url);
-    const data = await res.json();
+    const data = await gasPost({ action: 'adminLogin', adminPin: pin.trim() });
+    if (data.success) { adminPin = pin.trim(); showPage('admin'); }
+    else showToast(data.error || 'Incorrect PIN.', 'error');
+  } catch (e) {
+    showToast('Could not reach server.', 'error');
+  }
+}
+
+function adminAuthFail(msg) {
+  adminPin = null;
+  showToast(msg || 'Admin PIN rejected.', 'error');
+  showPage(session ? 'employee' : 'login');
+}
+
+async function loadRecords() {
+  if (!adminPin) { adminAuthFail('Admin sign-in required.'); return; }
+  const week = el('admin-week').value;
+  if (!week) { showToast('Select a week first.', 'error'); return; }
+  el('records-list').innerHTML = '<div class="empty-state"><span class="spinner"></span>Loading…</div>';
+  try {
+    const data = await gasPost({ action: 'getRecords', adminPin, weekStart: week });
     if (data.success) {
       allRecords = data.records || [];
-      renderRecords(allRecords);
+      filterRecords();
+    } else if (data.code === 'AUTH') {
+      adminAuthFail(data.error);
     } else {
       showToast(data.error || 'Failed to load records.', 'error');
-      document.getElementById('records-list').innerHTML = '<div class="empty-state">Failed to load records.</div>';
+      el('records-list').innerHTML = '<div class="empty-state">Failed to load records.</div>';
     }
   } catch (e) {
     showToast('Could not reach server.', 'error');
-    document.getElementById('records-list').innerHTML = '<div class="empty-state">Server error.</div>';
+    el('records-list').innerHTML = '<div class="empty-state">Server error.</div>';
   }
 }
 
 function filterRecords() {
-  const q = document.getElementById('admin-emp').value.toLowerCase();
-  const filtered = q ? allRecords.filter(r => r.empName.toLowerCase().includes(q)) : allRecords;
-  renderRecords(filtered);
+  const q = el('admin-emp').value.toLowerCase();
+  renderRecords(q ? allRecords.filter(r => String(r.empName).toLowerCase().includes(q)) : allRecords);
 }
 
 function renderRecords(records) {
-  const list = document.getElementById('records-list');
+  const list = el('records-list');
   if (!records.length) {
     list.innerHTML = '<div class="empty-state">No records found for this week.</div>';
     return;
   }
-  list.innerHTML = records.map((r, idx) => `
+  list.innerHTML = records.map(r => `
     <div class="record-card">
       <div class="record-info">
-        <strong>${r.empName}</strong>
-        <span>${r.clientName}${r.poRef ? ' · ' + r.poRef : ''}</span>
-        <span style="display:block; margin-top:4px; font-size:0.75rem;">Signed by: ${r.sigName}${r.sigTitle ? ', ' + r.sigTitle : ''} · ${formatDate(r.sigDate)}</span>
+        <strong>${esc(r.empName)}</strong>
+        <span>${esc(periodText(r))} · ${esc(r.clientName)}${r.poRef ? ' · ' + esc(r.poRef) : ''}</span>
+        <span style="display:block; margin-top:4px; font-size:0.75rem;">Signed by: ${esc(r.sigName)}${r.sigTitle ? ', ' + esc(r.sigTitle) : ''} · ${formatDate(r.sigDate)}</span>
       </div>
-      <div class="record-hours">
-        ${parseFloat(r.totalHours).toFixed(1)}
-        <small>hrs</small>
-      </div>
-      <button class="btn btn-danger" onclick="sendPDF(${idx})">Send PDF</button>
-    </div>
-  `).join('');
+      <div class="record-hours">${(parseFloat(r.totalHours) || 0).toFixed(1)}<small>hrs</small></div>
+      <button class="btn btn-danger" data-row="${esc(r.rowId)}" data-name="${esc(r.empName)}" onclick="sendPDF(this)">Send PDF</button>
+    </div>`).join('');
 }
 
-async function sendPDF(idx) {
-  const r = allRecords[idx];
-  const btn = document.querySelectorAll('.btn-danger')[idx];
+async function sendPDF(btn) {
+  const rowId = btn.dataset.row, name = btn.dataset.name;
   btn.disabled = true;
   btn.textContent = 'Sending…';
-
   try {
-    const data = await gasPost({ action: 'sendPDF', rowId: r.rowId });
-    if (data.success) {
-      showToast(`PDF emailed for ${r.empName}.`, 'success');
-    } else {
-      showToast(data.error || 'Failed to send PDF.', 'error');
-    }
+    const data = await gasPost({ action: 'sendPDF', adminPin, rowId });
+    if (data.success) showToast(`PDF emailed for ${name}.`, 'success');
+    else if (data.code === 'AUTH') adminAuthFail(data.error);
+    else showToast(data.error || 'Failed to send PDF.', 'error');
   } catch (e) {
     showToast('Server error.', 'error');
   } finally {
@@ -967,36 +969,41 @@ async function sendPDF(idx) {
 // ─── UI helpers ───────────────────────────────────────────────────────────────
 
 function showPage(id) {
+  if ((id === 'employee' || id === 'history') && !session) id = 'login';
   document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
-  document.getElementById(`page-${id}`).classList.add('active');
+  el(`page-${id}`).classList.add('active');
   document.querySelectorAll('nav a').forEach(a => a.classList.remove('active'));
-  document.getElementById(`nav-${id}`).classList.add('active');
+  const nav = el(`nav-${id}`);
+  if (nav) nav.classList.add('active');
+  if (id === 'history') loadHistory(1);
+  if (id === 'login') setTimeout(() => el('pin-input').focus(), 50);
 }
 
 function resetForm() {
-  ['emp-name','client-name','po-ref','po-ref-range','sig-name','sig-title'].forEach(id => {
-    const el = document.getElementById(id);
-    if (el) el.value = '';
-  });
+  ['client-name', 'po-ref', 'po-ref-range', 'sig-name', 'sig-title'].forEach(id => { el(id).value = ''; });
+  el('emp-name').value = session ? session.name : '';
   const mon = getMonday(new Date());
-  document.getElementById('week-start').value  = toDateStr(mon);
-  document.getElementById('range-start').value = toDateStr(mon);
-  const endOfWeek = new Date(mon);
-  endOfWeek.setDate(mon.getDate() + 6);
-  document.getElementById('range-end').value  = toDateStr(endOfWeek);
-  document.getElementById('sig-date').value   = toDateStr(new Date());
-  renderDays();
+  el('week-start').value  = toDateStr(mon);
+  el('range-start').value = toDateStr(mon);
+  el('range-end').value   = toDateStr(addDays(mon, 6));
+  el('sig-date').value    = toDateStr(new Date());
+  el('template-note').style.display = 'none';
+  setMode('weekly');
 }
 
 function showToast(msg, type = 'success') {
-  const t = document.getElementById('toast');
+  const t = el('toast');
   t.textContent = msg;
   t.className = `toast ${type} show`;
-  setTimeout(() => t.classList.remove('show'), 3500);
+  clearTimeout(showToast._t);
+  showToast._t = setTimeout(() => t.classList.remove('show'), 4000);
 }
 
 // ─── Start ────────────────────────────────────────────────────────────────────
-initWeek();
+
+el('admin-week').value = toDateStr(getMonday(new Date()));
+resetForm();
+showPage('login');
 </script>
 </body>
 </html>
