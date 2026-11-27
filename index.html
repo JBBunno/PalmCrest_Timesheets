@@ -248,14 +248,29 @@
   <div class="login-wrap">
     <h2>Contractor Timesheet</h2>
     <p class="subtitle">Enter your PIN to start.</p>
-    <div class="card">
+    <div class="card" id="signin-panel">
       <div class="card-title">Sign in</div>
       <label for="pin-input">PIN</label>
       <input type="password" id="pin-input" class="pin-input" inputmode="numeric" autocomplete="off" maxlength="8"
              onkeydown="if(event.key==='Enter') doLogin()">
       <button class="btn btn-primary" id="login-btn" onclick="doLogin()">Sign in</button>
+      <p style="text-align:center; margin-top:16px">
+        <button class="link-btn" onclick="showResetPanel(true)">Forgot your PIN?</button>
+      </p>
     </div>
-    <p class="subtitle" style="text-align:center">Forgotten your PIN? Contact the Palm Crest office.</p>
+
+    <div class="card" id="reset-panel" style="display:none">
+      <div class="card-title">Reset PIN</div>
+      <p class="subtitle" style="margin-bottom:16px">Enter the email address Palm Crest has on file for you. We'll email you a new PIN.</p>
+      <label for="reset-email">Email</label>
+      <input type="email" id="reset-email" autocomplete="email" onkeydown="if(event.key==='Enter') requestReset()">
+      <button class="btn btn-primary" id="reset-btn" onclick="requestReset()">Email me a new PIN</button>
+      <p id="reset-msg" class="subtitle" style="margin:14px 0 0; text-align:center; display:none"></p>
+      <p style="text-align:center; margin-top:16px">
+        <button class="link-btn" onclick="showResetPanel(false)">‹ Back to sign in</button>
+      </p>
+    </div>
+    <p class="subtitle" style="text-align:center">No email on file? Contact the Palm Crest office.</p>
   </div>
 </div>
 
@@ -267,7 +282,10 @@
 
   <div class="user-bar">
     <span>Signed in as <strong id="user-name"></strong></span>
-    <button class="link-btn" onclick="signOut()">Not you? Sign out</button>
+    <span style="display:flex; gap:16px; align-items:center; flex-wrap:wrap; justify-content:flex-end">
+      <button class="btn btn-outline btn-small" onclick="showPage('history')">📋 My timesheet history</button>
+      <button class="link-btn" onclick="signOut()">Not you? Sign out</button>
+    </span>
   </div>
 
   <div class="template-note" id="template-note">
@@ -386,6 +404,7 @@
 
 <!-- HISTORY PAGE -->
 <div id="page-history" class="page">
+  <button class="link-btn" onclick="showPage('employee')" style="margin-bottom:14px">‹ Back to timesheet</button>
   <h2>My Timesheets</h2>
   <p class="subtitle">Your submitted timesheets, newest first. Tap one to see the details or reuse it as a template.</p>
   <div id="history-list"><div class="empty-state">Loading…</div></div>
@@ -693,6 +712,36 @@ async function doLogin() {
   }
 }
 
+function showResetPanel(show) {
+  el('signin-panel').style.display = show ? 'none' : '';
+  el('reset-panel').style.display  = show ? '' : 'none';
+  el('reset-msg').style.display = 'none';
+  setTimeout(() => el(show ? 'reset-email' : 'pin-input').focus(), 50);
+}
+
+async function requestReset() {
+  const email = el('reset-email').value.trim();
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { showToast('Enter a valid email address.', 'error'); return; }
+  const btn = el('reset-btn');
+  btn.disabled = true;
+  btn.innerHTML = '<span class="spinner"></span>Sending…';
+  try {
+    const data = await gasPost({ action: 'resetPin', email });
+    if (data.success) {
+      el('reset-msg').textContent = data.message + ' Check your inbox (and junk folder), then sign in with the new PIN.';
+      el('reset-msg').style.display = 'block';
+      el('reset-email').value = '';
+    } else {
+      showToast(data.error || 'Could not send reset. Please try again.', 'error');
+    }
+  } catch (e) {
+    showToast('Could not reach server. Check your connection.', 'error');
+  } finally {
+    btn.disabled = false;
+    btn.textContent = 'Email me a new PIN';
+  }
+}
+
 function setSignedIn(on) {
   ['nav-employee', 'nav-history', 'nav-signout'].forEach(id => el(id).classList.toggle('hidden', !on));
   el('user-name').textContent = on ? session.name : '';
@@ -976,7 +1025,7 @@ function showPage(id) {
   const nav = el(`nav-${id}`);
   if (nav) nav.classList.add('active');
   if (id === 'history') loadHistory(1);
-  if (id === 'login') setTimeout(() => el('pin-input').focus(), 50);
+  if (id === 'login') showResetPanel(false);
 }
 
 function resetForm() {
